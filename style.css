@@ -1,0 +1,135 @@
+/* Custom styles for ShopHub */
+
+/* Smooth transitions */
+* {
+    transition: all 0.3s ease;
+}
+
+/* Product card hover effect */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Animation for cart appearing */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.cart-open {
+    animation: slideIn 0.3s ease;
+}
+
+.cart-close {
+    animation: slideOut 0.3s ease;
+}
+
+/* Button hover effects */
+button {
+    transition: all 0.2s ease;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Badge animation */
+#cartCount {
+    animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Responsive design tweaks */
+@media (max-width: 768px) {
+    #cartSidebar {
+        width: 100%;
+    }
+}
+
+/* Scrollbar styling */
+#cartItems::-webkit-scrollbar {
+    width: 6px;
+}
+
+#cartItems::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+#cartItems::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+#cartItems::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Utility tweaks */
+.product-card img {
+    max-height: 200px;
+}
+
+/* Prevent Tailwind CDN flash of unstyled content (minimal) */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* Colorful theme additions */
+:root{
+    --accent-1: linear-gradient(135deg,#f472b6,#fb7185);
+    --accent-2: linear-gradient(135deg,#60a5fa,#3b82f6);
+    --accent-3: linear-gradient(135deg,#34d399,#10b981);
+    --accent-4: linear-gradient(135deg,#fbbf24,#f97316);
+    --accent-5: linear-gradient(135deg,#a78bfa,#7c3aed);
+}
+
+/* colorful card headers */
+.product-card:nth-child(3n+1) .h-48 { background: var(--accent-1); }
+.product-card:nth-child(3n+2) .h-48 { background: var(--accent-2); }
+.product-card:nth-child(3n+3) .h-48 { background: var(--accent-3); }
+
+.product-card .h-48 img { filter: drop-shadow(0 6px 18px rgba(0,0,0,0.12)); }
+
+/* primary gradient button */
+.btn-primary {
+    background: linear-gradient(90deg,#6366f1,#ec4899);
+    color: white;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.03);
+}
+
+/* colorful header nav tweaks for contrast */
+.site-header-gradient a { color: rgba(255,255,255,0.95); }
+.site-header-gradient .cart-btn { background: rgba(255,255,255,0.16); color: white; }
+
+/* small decorative accent for featured cards */
+.featured-accent { border-left: 6px solid transparent; }
+.featured-accent:nth-child(1) { border-left-color: #fb7185; }
+.featured-accent:nth-child(2) { border-left-color: #3b82f6; }
+.featured-accent:nth-child(3) { border-left-color: #10b981; }

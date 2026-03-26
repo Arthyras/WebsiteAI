@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shop - Products</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+  <header class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 shadow site-header-gradient">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="text-2xl font-bold text-white">ShopDemo</a>
+      <nav class="flex items-center gap-6">
+        <a href="index.html" class="hover:text-white">Home</a>
+        <a href="shop.html" class="hover:text-white">Shop</a>
+        <a href="contact.html" class="hover:text-white">Contact</a>
+        <button onclick="toggleCart()" class="relative cart-btn px-3 py-2 rounded-md">🛒 <span id="cartCount" class="absolute -top-2 -right-2 bg-white text-indigo-600 text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold mb-6">All Products</h1>
+    <div id="productsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- products rendered by JS -->
+    </div>
+  </main>
+
+  <footer class="bg-gray-800 text-white py-6">
+    <div class="max-w-6xl mx-auto px-4 text-center">&copy; 2026 ShopDemo</div>
+  </footer>
+
+  <div id="cartSidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50 overflow-y-auto">
+    <div class="p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-bold">Your Cart</h3>
+        <button onclick="toggleCart()" class="text-gray-600">✕</button>
+      </div>
+      <div id="cartItems" class="mb-4"></div>
+      <div class="border-t pt-4">
+        <div class="flex justify-between items-center mb-4">
+          <span class="font-bold">Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button onclick="checkout()" class="w-full bg-blue-600 text-white py-2 rounded-md mb-2">Checkout</button>
+        <a href="shop.html" class="block text-center bg-gray-100 py-2 rounded-md">Continue shopping</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

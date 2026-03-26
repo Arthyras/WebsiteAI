@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Simple demo online store with Tailwind CSS">
+    <link rel="icon" href="images/product-1.svg">
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- Navigation -->
+    <header class="bg-gradient-to-r from-pink-500 via-red-500 to-yellow-400 shadow site-header-gradient">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold text-white">ShopDemo</a>
+            <nav class="flex items-center gap-6">
+                <a href="index.html" class="hover:text-white">Home</a>
+                <a href="shop.html" class="hover:text-white">Shop</a>
+                <a href="contact.html" class="hover:text-white">Contact</a>
+                <button onclick="toggleCart()" class="relative cart-btn px-3 py-2 rounded-md" aria-label="Open cart">
+                    🛒 <span id="cartCount" class="absolute -top-2 -right-2 bg-white text-pink-600 text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <main class="flex-1">
+        <section class="bg-gradient-to-r from-indigo-600 to-blue-600 text-white py-20">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome to ShopDemo</h1>
+                <p class="text-lg md:text-xl mb-8">Quality products — simple demo store built with Tailwind</p>
+                <a href="shop.html" class="bg-white text-blue-600 px-6 py-3 rounded-md font-semibold">Browse Products</a>
+            </div>
+        </section>
+
+        <!-- Featured -->
+        <section class="max-w-6xl mx-auto px-4 py-12">
+            <h2 class="text-2xl font-bold mb-6">Featured Products</h2>
+            <div id="featuredList" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- JS will insert featured cards -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p>&copy; 2026 ShopDemo. Demo store only.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar (shared) -->
+    <div id="cartSidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">Your Cart</h3>
+                <button onclick="toggleCart()" class="text-gray-600">✕</button>
+            </div>
+            <div id="cartItems" class="mb-4"></div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="font-bold">Total</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-blue-600 text-white py-2 rounded-md mb-2">Checkout</button>
+                <a href="shop.html" class="block text-center bg-gray-100 py-2 rounded-md">Continue shopping</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
